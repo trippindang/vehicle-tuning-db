@@ -1,26 +1,23 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vehicle Tuning & Dyno DB</title>
+    <title>VEHICLE TUNING - Database & Setup Explorer</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
         body { background: #0f172a; color: #f8fafc; display: flex; flex-direction: column; min-height: 100vh; }
 
-        /* Navigation Bar */
         nav { background: #1e293b; border-bottom: 1px solid #334155; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; }
-        .logo { font-size: 1.2rem; font-weight: bold; color: #38bdf8; cursor: pointer; }
+        .logo { font-size: 1.2rem; font-weight: bold; color: #38bdf8; cursor: pointer; letter-spacing: 0.5px; }
         .nav-links { display: flex; gap: 10px; }
         .nav-btn { background: transparent; border: 1px solid #475569; padding: 6px 14px; color: #f8fafc; border-radius: 6px; cursor: pointer; transition: 0.2s; }
         .nav-btn:hover, .nav-btn.active { background: #0284c7; border-color: #0284c7; }
 
-        /* Container Views */
         .container { max-width: 1000px; width: 100%; margin: 20px auto; padding: 0 20px; flex: 1; }
         .page-view { display: none; }
         .page-view.active { display: block; }
 
-        /* UI Cards & Elements */
         .card { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 20px; margin-bottom: 20px; }
         .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px; }
         input, select, button, textarea { width: 100%; padding: 10px; margin-top: 8px; border-radius: 6px; border: 1px solid #475569; background: #0f172a; color: #fff; }
@@ -31,17 +28,17 @@
         .tag-cc { background: #0369a1; }
         .list-item { background: #0f172a; border: 1px solid #334155; padding: 12px; border-radius: 6px; margin-top: 10px; cursor: pointer; }
         .list-item:hover { border-color: #38bdf8; }
+        optgroup { background: #1e293b; color: #38bdf8; font-weight: bold; }
     </style>
 </head>
 <body>
 
-    <!-- Top Navbar SPA -->
     <nav>
-        <div class="logo" onclick="navigateTo('feed-page')">TUNING DB</div>
+        <div class="logo" onclick="navigateTo('feed-page')">VEHICLE TUNING</div>
         <div class="nav-links">
             <button class="nav-btn active" id="btn-feed" onclick="navigateTo('feed-page')">Public Feed</button>
-            <button class="nav-btn" id="btn-garage" onclick="navigateTo('garage-page')">Garasi Saya</button>
-            <button class="nav-btn" id="btn-login" onclick="navigateTo('login-page')">Login / Akun</button>
+            <button class="nav-btn" id="btn-garage" onclick="navigateTo('garage-page')">My Garage</button>
+            <button class="nav-btn" id="btn-login" onclick="navigateTo('login-page')">Account / Login</button>
         </div>
     </nav>
 
@@ -49,53 +46,170 @@
         <!-- VIEW 1: PUBLIC FEED -->
         <div id="feed-page" class="page-view active">
             <div class="card">
-                <h3>Explore Database Racikan Motor</h3>
+                <h3>Explore Vehicle Tuning Database</h3>
                 <div class="grid" style="margin-top: 10px;">
                     <div>
-                        <label>Tipe Transmisi</label>
+                        <label>Transmission Type</label>
                         <select id="filter-type" onchange="loadPublicFeed()">
-                            <option value="">Semua Transmisi</option>
-                            <option value="matic">Matic (CVT)</option>
-                            <option value="manual">Manual / Kopling</option>
+                            <option value="">All Transmissions</option>
+                            <option value="matic">Automatic (CVT)</option>
+                            <option value="manual">Manual / Clutch</option>
                         </select>
                     </div>
                     <div>
-                        <label>Cari Brand / Model</label>
-                        <input type="text" id="filter-brand" placeholder="Misal: Yamaha, CBR..." oninput="loadPublicFeed()">
+                        <label>Select Brand, Model & Generation</label>
+                        <select id="filter-brand" onchange="loadPublicFeed()">
+                            <option value="">All Brands & Models</option>
+                            
+                            <optgroup label="Honda - Sport & Naked">
+                                <option value="CBR250RR Non-SP">Honda CBR250RR (2017-2019 Non-SP / Standard)</option>
+                                <option value="CBR250RR SP">Honda CBR250RR SP (2020+ Dual Cylinder)</option>
+                                <option value="CBR250RR SP QS">Honda CBR250RR SP Quick Shifter</option>
+                                <option value="CBR150R CBU">Honda CBR150R CBU (Thailand K45/FI Old)</option>
+                                <option value="CBR150R Lokal K45A">Honda CBR150R Lokal K45A</option>
+                                <option value="CBR150R K45G/K45N/K45R">Honda CBR150R LED (K45G / K45N / K45R Facelift)</option>
+                                <option value="CB150R StreetFire">Honda CB150R StreetFire (Old / LED / Streetster)</option>
+                                <option value="Sonic 150R">Honda Sonic 150R</option>
+                                <option value="CRF 150L">Honda CRF 150L</option>
+                                <option value="CRF 250 Rally">Honda CRF 250 Rally</option>
+                            </optgroup>
+
+                            <optgroup label="Honda - Vario Series">
+                                <option value="Vario 110 Karbu">Honda Vario 110 Karbu (Agnes / Click CBU)</option>
+                                <option value="Vario 110 Techno KZR">Honda Vario 110 Techno / FI (KZR / PGM-FI)</option>
+                                <option value="Vario 125 KZR">Honda Vario 125 Bohlam / Old (KZR 2012-2014)</option>
+                                <option value="Vario 125 LED Old">Honda Vario 125 LED Old (K60 2015-2017)</option>
+                                <option value="Vario 150 LED Old">Honda Vario 150 LED Old (K59 2015-2017)</option>
+                                <option value="Vario 125 LED New">Honda Vario 125 LED New (K60R / K2V 2018+)</option>
+                                <option value="Vario 150 LED New">Honda Vario 150 LED New (K59J 2018-2021)</option>
+                                <option value="Vario 160">Honda Vario 160 eSP+ (K2S 2022+)</option>
+                            </optgroup>
+
+                            <optgroup label="Honda - Maxi & Daily Matic">
+                                <option value="PCX 150 CBU">Honda PCX 150 CBU (Thailand / Vietnam)</option>
+                                <option value="PCX 150 Lokal">Honda PCX 150 Lokal (K97)</option>
+                                <option value="PCX 160">Honda PCX 160 eSP+</option>
+                                <option value="ADV 150">Honda ADV 150</option>
+                                <option value="ADV 160">Honda ADV 160 eSP+</option>
+                                <option value="BeAT Karbu">Honda BeAT Karbu (KVY)</option>
+                                <option value="BeAT FI / ESP">Honda BeAT FI / eSP (K25 / K44)</option>
+                                <option value="BeAT Deluxe">Honda BeAT Street / Deluxe LED (K1A)</option>
+                                <option value="Scoopy Karbu/FI">Honda Scoopy Karbu / FI / eSP</option>
+                                <option value="Scoopy Prestige">Honda Scoopy Ring 12 / Prestige (K93 / K2F)</option>
+                                <option value="Genio">Honda Genio 110 eSP</option>
+                            </optgroup>
+
+                            <optgroup label="Yamaha - Aerox Series">
+                                <option value="Aerox 155 Old">Yamaha Aerox 155 Old (NVX 155 / B65 2017-2020)</option>
+                                <option value="Aerox 155 Connected">Yamaha All New Aerox 155 Connected (B8R 2021+)</option>
+                                <option value="Aerox Turbo">Yamaha Aerox CyberCity / Turbo / Y-Connect</option>
+                            </optgroup>
+
+                            <optgroup label="Yamaha - Maxi Series (NMAX/XMAX/Lexi)">
+                                <option value="NMAX 155 Old">Yamaha NMAX 155 Old (2DP 2015-2019)</option>
+                                <option value="NMAX 155 Connected">Yamaha All New NMAX 155 (B6H 2020-2023)</option>
+                                <option value="NMAX Turbo">Yamaha NMAX Turbo / Tech MAX (2024+)</option>
+                                <option value="XMAX 250 Old">Yamaha XMAX 250 (BG6 2017-2022)</option>
+                                <option value="XMAX Connected">Yamaha XMAX 250 Connected / Tech MAX (2023+)</option>
+                                <option value="XMAX 300">Yamaha XMAX 300 (Euro Spec)</option>
+                                <option value="Lexi 125">Yamaha Lexi 125 VVA (B3H 2018-2023)</option>
+                                <option value="Lexi LX 155">Yamaha Lexi LX 155 eMAX (2024+)</option>
+                            </optgroup>
+
+                            <optgroup label="Yamaha - Sport & Underbone">
+                                <option value="YZF-R25 Old">Yamaha YZF-R25 Old (1WD 2014-2018)</option>
+                                <option value="YZF-R25 New">Yamaha YZF-R25 Facelift (B97 2019+)</option>
+                                <option value="YZF-R15 V2">Yamaha YZF-R15 V2 (2PK)</option>
+                                <option value="YZF-R15 V3">Yamaha YZF-R15 V3 VVA (BK6)</option>
+                                <option value="YZF-R15 V4 / R15M">Yamaha YZF-R15 V4 / R15M Connected</option>
+                                <option value="WR 155R">Yamaha WR 155R</option>
+                                <option value="Vixion Old">Yamaha Vixion Old 3C1 (2007-2012)</option>
+                                <option value="Vixion Lightning/Advance">Yamaha Vixion NVL / NVA / R 155</option>
+                                <option value="Jupiter MX 135">Yamaha Jupiter MX 135 (4-Speed / 5-Speed BJ)</option>
+                                <option value="MX King 150">Yamaha MX King 150 / Exciter</option>
+                                <option value="RX-King">Yamaha RX-King 135 (Cobra / Master / New)</option>
+                                <option value="F1ZR">Yamaha F1ZR 110 (Caltex / Marlboro / Full Clutch)</option>
+                            </optgroup>
+
+                            <optgroup label="Yamaha - Daily Matic">
+                                <option value="Mio Sporty/Smile">Yamaha Mio Sporty / Smile Karbu (5TL / 28D)</option>
+                                <option value="Mio J/GT/Soul GT">Yamaha Mio J / Soul GT 115 / Fino FI</option>
+                                <option value="Mio M3/Z 125">Yamaha Mio M3 / Mio Z 125 Blue Core</option>
+                                <option value="Fazzio">Yamaha Fazzio Hybrid-Connected</option>
+                                <option value="Grand Filano">Yamaha Grand Filano Hybrid</option>
+                            </optgroup>
+
+                            <optgroup label="Kawasaki - Ninja 4-Stroke & SuperSport">
+                                <option value="Ninja ZX-25R Standard">Kawasaki Ninja ZX-25R Standard (Inline-4)</option>
+                                <option value="Ninja ZX-25R ABS SE">Kawasaki Ninja ZX-25R ABS SE</option>
+                                <option value="Ninja ZX-25RR">Kawasaki Ninja ZX-25RR (TFT & Adjustable Suspension)</option>
+                                <option value="Ninja ZX-4RR">Kawasaki Ninja ZX-4RR (400cc Inline-4)</option>
+                                <option value="Ninja 250 FI Old">Kawasaki Ninja 250 FI (2013-2017 Dual Cylinder)</option>
+                                <option value="Ninja 250 FI New">Kawasaki All New Ninja 250 FI (2018+)</option>
+                                <option value="Ninja 250 Karbu">Kawasaki Ninja 250R Karbu (EX250J 2008-2012)</option>
+                                <option value="Ninja 250 SL">Kawasaki Ninja 250 SL / RR Mono (Single Cylinder)</option>
+                                <option value="Z250">Kawasaki Z250 / Z250SL</option>
+                            </optgroup>
+
+                            <optgroup label="Kawasaki - 2-Stroke & Trail">
+                                <option value="Ninja 150 RR Old">Kawasaki Ninja 150 RR Old (ZX-150 / KRR CBU)</option>
+                                <option value="Ninja 150 RR New">Kawasaki Ninja 150 RR New Facelift</option>
+                                <option value="Ninja 150 R/SS">Kawasaki Ninja 150 R / SS (Super KIPS)</option>
+                                <option value="KLX 150">Kawasaki KLX 150 (S / L / BF / SE)</option>
+                                <option value="KLX 230">Kawasaki KLX 230 / SE</option>
+                                <option value="D-Tracker 150">Kawasaki D-Tracker 150 SE</option>
+                            </optgroup>
+
+                            <optgroup label="Suzuki">
+                                <option value="Satria FU 150 Karbu">Suzuki Satria FU 150 Karbu (CBU / CKD / Barong / FL)</option>
+                                <option value="Satria F150 FI">Suzuki Satria F150 FI (Fuel Injection)</option>
+                                <option value="GSX-R150">Suzuki GSX-R150 Keyless / ABS</option>
+                                <option value="GSX-S150">Suzuki GSX-S150 / Bandit 150</option>
+                                <option value="Smash / Shogun">Suzuki Smash / Shogun 110 / Shogun SP 125</option>
+                            </optgroup>
+
+                            <optgroup label="Vespa / Piaggio">
+                                <option value="Vespa Sprint 150 3V">Vespa Sprint 150 3V ie</option>
+                                <option value="Vespa Sprint 150 i-get">Vespa Sprint 150 i-get / S</option>
+                                <option value="Vespa Primavera 150">Vespa Primavera 150 3V / i-get</option>
+                                <option value="Vespa GTS 150">Vespa GTS Super 150 3V / i-get</option>
+                                <option value="Vespa GTS 300">Vespa GTS 300 Super Tech HPE</option>
+                                <option value="Vespa LX / S 125">Vespa LX 125 / S 125 i-get</option>
+                            </optgroup>
+                        </select>
                     </div>
                 </div>
             </div>
 
             <div class="card">
-                <h3>Daftar Setup Publik</h3>
-                <div id="feed-list">Memuat racikan...</div>
+                <h3>Public Setup Feed</h3>
+                <div id="feed-list">Loading setups...</div>
             </div>
         </div>
 
-        <!-- VIEW 2: DETAIL SETUP PAGE (Halaman yang kebuka saat racikan diklik) -->
+        <!-- VIEW 2: DETAIL SETUP PAGE -->
         <div id="detail-page" class="page-view">
-            <button class="nav-btn" onclick="navigateTo('feed-page')" style="width: auto; margin-bottom: 15px;">&larr; Kembali ke Feed</button>
+            <button class="nav-btn" onclick="navigateTo('feed-page')" style="width: auto; margin-bottom: 15px;">&larr; Back to Feed</button>
             <div class="card" id="detail-content">
-                <!-- Data Detail Motor & Spec akan masuk di sini secara otomatis -->
             </div>
         </div>
 
-        <!-- VIEW 3: GARASI USER (MANAGEMENT MOTOR) -->
+        <!-- VIEW 3: USER GARAGE -->
         <div id="garage-page" class="page-view">
             <div class="card">
-                <h3>Garasi Motor Saya</h3>
-                <p style="color: #94a3b8; font-size: 0.9rem; margin-top: 4px;">Kelola motor dan racikan spesifikasi lu di sini.</p>
-                <div id="garage-list" style="margin-top: 15px;">Login terlebih dahulu untuk melihat garasi.</div>
+                <h3>My Garage</h3>
+                <p style="color: #94a3b8; font-size: 0.9rem; margin-top: 4px;">Manage your vehicles and tuning specs here.</p>
+                <div id="garage-list" style="margin-top: 15px;">Please log in first to access your garage.</div>
             </div>
         </div>
 
         <!-- VIEW 4: LOGIN PAGE -->
         <div id="login-page" class="page-view">
             <div class="card" style="max-width: 400px; margin: 40px auto;">
-                <h3>Login User Tuner</h3>
-                <input type="email" id="login-email" placeholder="Email">
+                <h3>Tuner Login</h3>
+                <input type="email" id="login-email" placeholder="Email Address">
                 <input type="password" id="login-password" placeholder="Password">
-                <button class="submit-btn" onclick="handleLogin()">Login Akun</button>
+                <button class="submit-btn" onclick="handleLogin()">Sign In</button>
             </div>
         </div>
     </div>
@@ -103,7 +217,6 @@
     <script>
         const API_BASE = window.location.origin + '/api';
 
-        // CLIENT-SIDE ROUTER ENGINE (Pindah Tampilan Tanpa Buka Tab / Ganti Link)
         function navigateTo(pageId) {
             document.querySelectorAll('.page-view').forEach(el => el.classList.remove('active'));
             document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
@@ -118,23 +231,34 @@
             if (pageId === 'login-page') document.getElementById('btn-login').classList.add('active');
         }
 
-        // LOAD PUBLIC FEED
         async function loadPublicFeed() {
             const type = document.getElementById('filter-type').value;
-            const search = document.getElementById('filter-brand').value;
+            const rawSearch = document.getElementById('filter-brand').value;
             
+            // Bersihkan teks kurung dan nama brand agar match query SQL DB
+            let cleanSearch = rawSearch;
+            if (rawSearch.includes('(')) {
+                cleanSearch = rawSearch.split('(')[0].replace(/Honda|Yamaha|Kawasaki|Suzuki|Vespa/gi, '').trim();
+            } else if (rawSearch) {
+                cleanSearch = rawSearch.split(' ')[0].trim();
+            }
+
+            const container = document.getElementById('feed-list');
+            container.innerHTML = '<p style="color: #94a3b8;">Loading setups...</p>';
+
             let url = `${API_BASE}/dyno/public?`;
             if (type) url += `type=${type}&`;
-            if (search) url += `search=${search}&`;
+            if (cleanSearch) url += `search=${encodeURIComponent(cleanSearch)}&`;
 
             try {
                 const res = await fetch(url);
+                if (!res.ok) throw new Error('Database Connection Error');
+
                 const json = await res.json();
-                const container = document.getElementById('feed-list');
                 container.innerHTML = '';
 
                 if (!json.data || json.data.length === 0) {
-                    container.innerHTML = '<p style="color: #94a3b8;">Tidak ada data racikan yang cocok.</p>';
+                    container.innerHTML = '<p style="color: #94a3b8;">No setup records found in database for this specific filter.</p>';
                     return;
                 }
 
@@ -156,45 +280,43 @@
                     container.appendChild(el);
                 });
             } catch (err) {
-                console.error(err);
+                container.innerHTML = '<p style="color: #ef4444;">Database Connection Error: Failed to fetch data from MySQL server.</p>';
             }
         }
 
-        // OPEN DETAIL PAGE (PINDAH TAMPILAN LANGSUNG KETIKA MOTOR DIKLIK)
         function openSetupDetail(item) {
             const container = document.getElementById('detail-content');
             container.innerHTML = `
                 <h2>${item.brand} ${item.model} - ${item.title}</h2>
-                <p style="color: #94a3b8; margin-bottom: 15px;">Pemilik / Tuner: @${item.username}</p>
+                <p style="color: #94a3b8; margin-bottom: 15px;">Tuner / Owner: @${item.username}</p>
                 
                 <div class="grid">
                     <div style="background: #0f172a; padding: 12px; border-radius: 6px;">
-                        <h4>Spesifikasi Mesin</h4>
-                        <p style="margin-top:5px; font-size:0.9rem;">Kapasitas: <strong>${item.displacement_cc || '-'} cc</strong></p>
+                        <h4>Engine Specs</h4>
+                        <p style="margin-top:5px; font-size:0.9rem;">Displacement: <strong>${item.displacement_cc || '-'} cc</strong></p>
                         <p style="font-size:0.9rem;">Bore x Stroke: ${item.bore_mm} mm x ${item.stroke_mm} mm</p>
-                        <p style="font-size:0.9rem;">ECU/Piggyback: ${item.ecu_piggyback || '-'}</p>
-                        <p style="font-size:0.9rem;">Knalpot: ${item.exhaust_spec || '-'}</p>
+                        <p style="font-size:0.9rem;">ECU / Piggyback: ${item.ecu_piggyback || '-'}</p>
+                        <p style="font-size:0.9rem;">Exhaust Spec: ${item.exhaust_spec || '-'}</p>
                     </div>
 
                     <div style="background: #0f172a; padding: 12px; border-radius: 6px;">
-                        <h4>Spesifikasi Transmisi</h4>
-                        ${item.roller_weight_grams ? `<p style="margin-top:5px; font-size:0.9rem;">Roller: ${item.roller_weight_grams} gram</p>` : ''}
-                        ${item.cvt_spring_rpm ? `<p style="font-size:0.9rem;">Per CVT: ${item.cvt_spring_rpm} RPM</p>` : ''}
-                        ${item.front_sprocket ? `<p style="margin-top:5px; font-size:0.9rem;">Gir Depan/Belakang: ${item.front_sprocket}T / ${item.rear_sprocket}T</p>` : ''}
+                        <h4>Transmission Specs</h4>
+                        ${item.roller_weight_grams ? `<p style="margin-top:5px; font-size:0.9rem;">Roller Weight: ${item.roller_weight_grams} grams</p>` : ''}
+                        ${item.cvt_spring_rpm ? `<p style="font-size:0.9rem;">CVT Spring: ${item.cvt_spring_rpm} RPM</p>` : ''}
+                        ${item.front_sprocket ? `<p style="margin-top:5px; font-size:0.9rem;">Front/Rear Sprocket: ${item.front_sprocket}T / ${item.rear_sprocket}T</p>` : ''}
                     </div>
 
                     <div style="background: #0f172a; padding: 12px; border-radius: 6px;">
-                        <h4>Hasil Dyno Run</h4>
-                        <p style="margin-top:5px; font-size:0.9rem;">Max HP: <strong>${item.max_hp || '-'} HP</strong> @ ${item.hp_rpm || '-'} RPM</p>
+                        <h4>Dyno Run Results</h4>
+                        <p style="margin-top:5px; font-size:0.9rem;">Max Power: <strong>${item.max_hp || '-'} HP</strong> @ ${item.hp_rpm || '-'} RPM</p>
                         <p style="font-size:0.9rem;">Max Torque: <strong>${item.max_torque_nm || '-'} Nm</strong></p>
-                        <p style="font-size:0.9rem;">Mesin Dyno: ${item.dyno_brand || '-'}</p>
+                        <p style="font-size:0.9rem;">Dyno Brand: ${item.dyno_brand || '-'}</p>
                     </div>
                 </div>
             `;
             navigateTo('detail-page');
         }
 
-        // USER LOGIN
         async function handleLogin() {
             const email = document.getElementById('login-email').value;
             const password = document.getElementById('login-password').value;
@@ -208,20 +330,19 @@
             const json = await res.json();
             if (res.ok) {
                 localStorage.setItem('token', json.token);
-                alert('Login Berhasil!');
+                alert('Login Successful!');
                 navigateTo('garage-page');
             } else {
-                alert(json.message || 'Login gagal');
+                alert(json.message || 'Login failed');
             }
         }
 
-        // LOAD GARAGE USER (PROTECTED)
         async function loadGarage() {
             const token = localStorage.getItem('token');
             const container = document.getElementById('garage-list');
 
             if (!token) {
-                container.innerHTML = '<p style="color: #ef4444;">Lu belum login. Klik menu Login dulu.</p>';
+                container.innerHTML = '<p style="color: #ef4444;">You are not logged in. Please sign in first.</p>';
                 return;
             }
 
@@ -232,7 +353,7 @@
             if (res.ok) {
                 const json = await res.json();
                 if (json.data.length === 0) {
-                    container.innerHTML = '<p>Belum ada motor di garasi lu.</p>';
+                    container.innerHTML = '<p>No vehicles found in your garage.</p>';
                     return;
                 }
                 container.innerHTML = json.data.map(v => `
@@ -241,7 +362,7 @@
                     </div>
                 `).join('');
             } else {
-                container.innerHTML = '<p style="color: #ef4444;">Sesi login berakhir. Silakan login ulang.</p>';
+                container.innerHTML = '<p style="color: #ef4444;">Session expired. Please log in again.</p>';
             }
         }
 
