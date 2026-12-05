@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicle Tuning & Dyno DB</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+        body { background: #0f172a; color: #f8fafc; display: flex; flex-direction: column; min-height: 100vh; }
+
+        /* Navigation Bar */
+        nav { background: #1e293b; border-bottom: 1px solid #334155; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.2rem; font-weight: bold; color: #38bdf8; cursor: pointer; }
+        .nav-links { display: flex; gap: 10px; }
+        .nav-btn { background: transparent; border: 1px solid #475569; padding: 6px 14px; color: #f8fafc; border-radius: 6px; cursor: pointer; transition: 0.2s; }
+        .nav-btn:hover, .nav-btn.active { background: #0284c7; border-color: #0284c7; }
+
+        /* Container Views */
+        .container { max-width: 1000px; width: 100%; margin: 20px auto; padding: 0 20px; flex: 1; }
+        .page-view { display: none; }
+        .page-view.active { display: block; }
+
+        /* UI Cards & Elements */
+        .card { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 20px; margin-bottom: 20px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px; }
+        input, select, button, textarea { width: 100%; padding: 10px; margin-top: 8px; border-radius: 6px; border: 1px solid #475569; background: #0f172a; color: #fff; }
+        button.submit-btn { background: #0284c7; border: none; font-weight: bold; cursor: pointer; margin-top: 15px; }
+        button.submit-btn:hover { background: #0369a1; }
+        
+        .tag { display: inline-block; padding: 3px 8px; border-radius: 4px; font-size: 0.8rem; background: #334155; margin-right: 5px; }
+        .tag-cc { background: #0369a1; }
+        .list-item { background: #0f172a; border: 1px solid #334155; padding: 12px; border-radius: 6px; margin-top: 10px; cursor: pointer; }
+        .list-item:hover { border-color: #38bdf8; }
+    </style>
+</head>
+<body>
+
+    <!-- Top Navbar SPA -->
+    <nav>
+        <div class="logo" onclick="navigateTo('feed-page')">TUNING DB</div>
+        <div class="nav-links">
+            <button class="nav-btn active" id="btn-feed" onclick="navigateTo('feed-page')">Public Feed</button>
+            <button class="nav-btn" id="btn-garage" onclick="navigateTo('garage-page')">Garasi Saya</button>
+            <button class="nav-btn" id="btn-login" onclick="navigateTo('login-page')">Login / Akun</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- VIEW 1: PUBLIC FEED -->
+        <div id="feed-page" class="page-view active">
+            <div class="card">
+                <h3>Explore Database Racikan Motor</h3>
+                <div class="grid" style="margin-top: 10px;">
+                    <div>
+                        <label>Tipe Transmisi</label>
+                        <select id="filter-type" onchange="loadPublicFeed()">
+                            <option value="">Semua Transmisi</option>
+                            <option value="matic">Matic (CVT)</option>
+                            <option value="manual">Manual / Kopling</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Cari Brand / Model</label>
+                        <input type="text" id="filter-brand" placeholder="Misal: Yamaha, CBR..." oninput="loadPublicFeed()">
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Daftar Setup Publik</h3>
+                <div id="feed-list">Memuat racikan...</div>
+            </div>
+        </div>
+
+        <!-- VIEW 2: DETAIL SETUP PAGE (Halaman yang kebuka saat racikan diklik) -->
+        <div id="detail-page" class="page-view">
+            <button class="nav-btn" onclick="navigateTo('feed-page')" style="width: auto; margin-bottom: 15px;">&larr; Kembali ke Feed</button>
+            <div class="card" id="detail-content">
+                <!-- Data Detail Motor & Spec akan masuk di sini secara otomatis -->
+            </div>
+        </div>
+
+        <!-- VIEW 3: GARASI USER (MANAGEMENT MOTOR) -->
+        <div id="garage-page" class="page-view">
+            <div class="card">
+                <h3>Garasi Motor Saya</h3>
+                <p style="color: #94a3b8; font-size: 0.9rem; margin-top: 4px;">Kelola motor dan racikan spesifikasi lu di sini.</p>
+                <div id="garage-list" style="margin-top: 15px;">Login terlebih dahulu untuk melihat garasi.</div>
+            </div>
+        </div>
+
+        <!-- VIEW 4: LOGIN PAGE -->
+        <div id="login-page" class="page-view">
+            <div class="card" style="max-width: 400px; margin: 40px auto;">
+                <h3>Login User Tuner</h3>
+                <input type="email" id="login-email" placeholder="Email">
+                <input type="password" id="login-password" placeholder="Password">
+                <button class="submit-btn" onclick="handleLogin()">Login Akun</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = window.location.origin + '/api';
+
+        // CLIENT-SIDE ROUTER ENGINE (Pindah Tampilan Tanpa Buka Tab / Ganti Link)
+        function navigateTo(pageId) {
+            document.querySelectorAll('.page-view').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+            
+            document.getElementById(pageId).classList.add('active');
+
+            if (pageId === 'feed-page') document.getElementById('btn-feed').classList.add('active');
+            if (pageId === 'garage-page') {
+                document.getElementById('btn-garage').classList.add('active');
+                loadGarage();
+            }
+            if (pageId === 'login-page') document.getElementById('btn-login').classList.add('active');
+        }
+
+        // LOAD PUBLIC FEED
+        async function loadPublicFeed() {
+            const type = document.getElementById('filter-type').value;
+            const search = document.getElementById('filter-brand').value;
+            
+            let url = `${API_BASE}/dyno/public?`;
+            if (type) url += `type=${type}&`;
+            if (search) url += `search=${search}&`;
+
+            try {
+                const res = await fetch(url);
+                const json = await res.json();
+                const container = document.getElementById('feed-list');
+                container.innerHTML = '';
+
+                if (!json.data || json.data.length === 0) {
+                    container.innerHTML = '<p style="color: #94a3b8;">Tidak ada data racikan yang cocok.</p>';
+                    return;
+                }
+
+                json.data.forEach(item => {
+                    const el = document.createElement('div');
+                    el.className = 'list-item';
+                    el.onclick = () => openSetupDetail(item);
+                    el.innerHTML = `
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <strong>${item.brand} ${item.model} (${item.year}) - ${item.title}</strong>
+                            <span class="tag tag-cc">${item.displacement_cc || '-'} cc</span>
+                        </div>
+                        <div style="margin-top: 8px; font-size: 0.85rem; color: #94a3b8;">
+                            <span class="tag">Bore ${item.bore_mm}x${item.stroke_mm}mm</span>
+                            <span class="tag">Tuner: @${item.username}</span>
+                            ${item.max_hp ? `<span class="tag" style="background:#15803d; color:#fff;">${item.max_hp} HP</span>` : ''}
+                        </div>
+                    `;
+                    container.appendChild(el);
+                });
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        // OPEN DETAIL PAGE (PINDAH TAMPILAN LANGSUNG KETIKA MOTOR DIKLIK)
+        function openSetupDetail(item) {
+            const container = document.getElementById('detail-content');
+            container.innerHTML = `
+                <h2>${item.brand} ${item.model} - ${item.title}</h2>
+                <p style="color: #94a3b8; margin-bottom: 15px;">Pemilik / Tuner: @${item.username}</p>
+                
+                <div class="grid">
+                    <div style="background: #0f172a; padding: 12px; border-radius: 6px;">
+                        <h4>Spesifikasi Mesin</h4>
+                        <p style="margin-top:5px; font-size:0.9rem;">Kapasitas: <strong>${item.displacement_cc || '-'} cc</strong></p>
+                        <p style="font-size:0.9rem;">Bore x Stroke: ${item.bore_mm} mm x ${item.stroke_mm} mm</p>
+                        <p style="font-size:0.9rem;">ECU/Piggyback: ${item.ecu_piggyback || '-'}</p>
+                        <p style="font-size:0.9rem;">Knalpot: ${item.exhaust_spec || '-'}</p>
+                    </div>
+
+                    <div style="background: #0f172a; padding: 12px; border-radius: 6px;">
+                        <h4>Spesifikasi Transmisi</h4>
+                        ${item.roller_weight_grams ? `<p style="margin-top:5px; font-size:0.9rem;">Roller: ${item.roller_weight_grams} gram</p>` : ''}
+                        ${item.cvt_spring_rpm ? `<p style="font-size:0.9rem;">Per CVT: ${item.cvt_spring_rpm} RPM</p>` : ''}
+                        ${item.front_sprocket ? `<p style="margin-top:5px; font-size:0.9rem;">Gir Depan/Belakang: ${item.front_sprocket}T / ${item.rear_sprocket}T</p>` : ''}
+                    </div>
+
+                    <div style="background: #0f172a; padding: 12px; border-radius: 6px;">
+                        <h4>Hasil Dyno Run</h4>
+                        <p style="margin-top:5px; font-size:0.9rem;">Max HP: <strong>${item.max_hp || '-'} HP</strong> @ ${item.hp_rpm || '-'} RPM</p>
+                        <p style="font-size:0.9rem;">Max Torque: <strong>${item.max_torque_nm || '-'} Nm</strong></p>
+                        <p style="font-size:0.9rem;">Mesin Dyno: ${item.dyno_brand || '-'}</p>
+                    </div>
+                </div>
+            `;
+            navigateTo('detail-page');
+        }
+
+        // USER LOGIN
+        async function handleLogin() {
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+
+            const res = await fetch(`${API_BASE}/auth/login`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, password })
+            });
+
+            const json = await res.json();
+            if (res.ok) {
+                localStorage.setItem('token', json.token);
+                alert('Login Berhasil!');
+                navigateTo('garage-page');
+            } else {
+                alert(json.message || 'Login gagal');
+            }
+        }
+
+        // LOAD GARAGE USER (PROTECTED)
+        async function loadGarage() {
+            const token = localStorage.getItem('token');
+            const container = document.getElementById('garage-list');
+
+            if (!token) {
+                container.innerHTML = '<p style="color: #ef4444;">Lu belum login. Klik menu Login dulu.</p>';
+                return;
+            }
+
+            const res = await fetch(`${API_BASE}/vehicles`, {
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
+
+            if (res.ok) {
+                const json = await res.json();
+                if (json.data.length === 0) {
+                    container.innerHTML = '<p>Belum ada motor di garasi lu.</p>';
+                    return;
+                }
+                container.innerHTML = json.data.map(v => `
+                    <div class="list-item">
+                        <strong>${v.brand} ${v.model} (${v.year})</strong>
+                    </div>
+                `).join('');
+            } else {
+                container.innerHTML = '<p style="color: #ef4444;">Sesi login berakhir. Silakan login ulang.</p>';
+            }
+        }
+
+        loadPublicFeed();
+    </script>
+</body>
+</html>
