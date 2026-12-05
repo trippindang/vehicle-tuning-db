@@ -20,7 +20,7 @@
 
         .card { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 20px; margin-bottom: 20px; }
         .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px; }
-        input, select, button, textarea { width: 100%; padding: 10px; margin-top: 8px; border-radius: 6px; border: 1px solid #475569; background: #0f172a; color: #fff; }
+        input, select, button { width: 100%; padding: 10px; margin-top: 8px; border-radius: 6px; border: 1px solid #475569; background: #0f172a; color: #fff; }
         button.submit-btn { background: #0284c7; border: none; font-weight: bold; cursor: pointer; margin-top: 15px; }
         button.submit-btn:hover { background: #0369a1; }
         
@@ -50,7 +50,7 @@
                 <div class="grid" style="margin-top: 10px;">
                     <div>
                         <label>Transmission Type</label>
-                        <select id="filter-type" onchange="loadPublicFeed()">
+                        <select id="filter-type" onchange="renderFeed()">
                             <option value="">All Transmissions</option>
                             <option value="matic">Automatic (CVT)</option>
                             <option value="manual">Manual / Clutch</option>
@@ -58,7 +58,7 @@
                     </div>
                     <div>
                         <label>Select Brand, Model & Generation</label>
-                        <select id="filter-brand" onchange="loadPublicFeed()">
+                        <select id="filter-brand" onchange="renderFeed()">
                             <option value="">All Brands & Models</option>
                             
                             <optgroup label="Honda - Sport & Naked">
@@ -68,108 +68,38 @@
                                 <option value="CBR150R CBU">Honda CBR150R CBU (Thailand K45/FI Old)</option>
                                 <option value="CBR150R Lokal K45A">Honda CBR150R Lokal K45A</option>
                                 <option value="CBR150R LED">Honda CBR150R LED (K45G / K45N / K45R Facelift)</option>
-                                <option value="CB150R StreetFire">Honda CB150R StreetFire (Old / LED / Streetster)</option>
+                                <option value="CB150R StreetFire">Honda CB150R StreetFire</option>
                                 <option value="Sonic 150R">Honda Sonic 150R</option>
                                 <option value="CRF 150L">Honda CRF 150L</option>
                                 <option value="CRF 250 Rally">Honda CRF 250 Rally</option>
                             </optgroup>
 
                             <optgroup label="Honda - Vario Series">
-                                <option value="Vario 110 Karbu">Honda Vario 110 Karbu (Agnes / Click CBU)</option>
-                                <option value="Vario 110 Techno">Honda Vario 110 Techno / FI (KZR / PGM-FI)</option>
+                                <option value="Vario 110 Karbu">Honda Vario 110 Karbu (Agnes)</option>
+                                <option value="Vario 110 Techno">Honda Vario 110 Techno / FI (KZR)</option>
                                 <option value="Vario 125 KZR">Honda Vario 125 Bohlam / Old (KZR 2012-2014)</option>
                                 <option value="Vario 125 LED Old">Honda Vario 125 LED Old (K60 2015-2017)</option>
                                 <option value="Vario 150 LED Old">Honda Vario 150 LED Old (K59 2015-2017)</option>
-                                <option value="Vario 125 LED New">Honda Vario 125 LED New (K60R / K2V 2018+)</option>
+                                <option value="Vario 125 LED New">Honda Vario 125 LED New (K60R 2018+)</option>
                                 <option value="Vario 150 LED New">Honda Vario 150 LED New (K59J 2018-2021)</option>
-                                <option value="Vario 160">Honda Vario 160 eSP+ (K2S 2022+)</option>
+                                <option value="Vario 160">Honda Vario 160 eSP+</option>
                             </optgroup>
 
-                            <optgroup label="Honda - Maxi & Daily Matic">
-                                <option value="PCX 150 CBU">Honda PCX 150 CBU (Thailand / Vietnam)</option>
-                                <option value="PCX 150 Lokal">Honda PCX 150 Lokal (K97)</option>
-                                <option value="PCX 160">Honda PCX 160 eSP+</option>
-                                <option value="ADV 150">Honda ADV 150</option>
-                                <option value="ADV 160">Honda ADV 160 eSP+</option>
-                                <option value="BeAT Karbu">Honda BeAT Karbu (KVY)</option>
-                                <option value="BeAT FI / ESP">Honda BeAT FI / eSP (K25 / K44)</option>
-                                <option value="BeAT Deluxe">Honda BeAT Street / Deluxe LED (K1A)</option>
-                                <option value="Scoopy Karbu/FI">Honda Scoopy Karbu / FI / eSP</option>
-                                <option value="Scoopy Prestige">Honda Scoopy Ring 12 / Prestige (K93 / K2F)</option>
-                                <option value="Genio">Honda Genio 110 eSP</option>
+                            <optgroup label="Yamaha - Aerox & Maxi">
+                                <option value="Aerox 155 Old">Yamaha Aerox 155 Old (B65)</option>
+                                <option value="Aerox 155 Connected">Yamaha All New Aerox 155 Connected (B8R)</option>
+                                <option value="Aerox Turbo">Yamaha Aerox Turbo / Y-Connect</option>
+                                <option value="NMAX 155 Old">Yamaha NMAX 155 Old (2DP)</option>
+                                <option value="NMAX 155 Connected">Yamaha All New NMAX 155 (B6H)</option>
+                                <option value="NMAX Turbo">Yamaha NMAX Turbo (2024+)</option>
+                                <option value="XMAX Connected">Yamaha XMAX 250 Connected</option>
+                                <option value="Lexi 125">Yamaha Lexi 125 VVA</option>
                             </optgroup>
 
-                            <optgroup label="Yamaha - Aerox Series">
-                                <option value="Aerox 155 Old">Yamaha Aerox 155 Old (NVX 155 / B65 2017-2020)</option>
-                                <option value="Aerox 155 Connected">Yamaha All New Aerox 155 Connected (B8R 2021+)</option>
-                                <option value="Aerox Turbo">Yamaha Aerox CyberCity / Turbo / Y-Connect</option>
-                            </optgroup>
-
-                            <optgroup label="Yamaha - Maxi Series (NMAX/XMAX/Lexi)">
-                                <option value="NMAX 155 Old">Yamaha NMAX 155 Old (2DP 2015-2019)</option>
-                                <option value="NMAX 155 Connected">Yamaha All New NMAX 155 (B6H 2020-2023)</option>
-                                <option value="NMAX Turbo">Yamaha NMAX Turbo / Tech MAX (2024+)</option>
-                                <option value="XMAX 250 Old">Yamaha XMAX 250 (BG6 2017-2022)</option>
-                                <option value="XMAX Connected">Yamaha XMAX 250 Connected / Tech MAX (2023+)</option>
-                                <option value="XMAX 300">Yamaha XMAX 300 (Euro Spec)</option>
-                                <option value="Lexi 125">Yamaha Lexi 125 VVA (B3H 2018-2023)</option>
-                                <option value="Lexi LX 155">Yamaha Lexi LX 155 eMAX (2024+)</option>
-                            </optgroup>
-
-                            <optgroup label="Yamaha - Sport & Underbone">
-                                <option value="YZF-R25 Old">Yamaha YZF-R25 Old (1WD 2014-2018)</option>
-                                <option value="YZF-R25 New">Yamaha YZF-R25 Facelift (B97 2019+)</option>
-                                <option value="YZF-R15 V2">Yamaha YZF-R15 V2 (2PK)</option>
-                                <option value="YZF-R15 V3">Yamaha YZF-R15 V3 VVA (BK6)</option>
-                                <option value="YZF-R15 V4 / R15M">Yamaha YZF-R15 V4 / R15M Connected</option>
-                                <option value="WR 155R">Yamaha WR 155R</option>
-                                <option value="Vixion Old">Yamaha Vixion Old 3C1 (2007-2012)</option>
-                                <option value="Vixion Lightning/Advance">Yamaha Vixion NVL / NVA / R 155</option>
-                                <option value="Jupiter MX 135">Yamaha Jupiter MX 135 (4-Speed / 5-Speed BJ)</option>
-                                <option value="MX King 150">Yamaha MX King 150 / Exciter</option>
-                                <option value="RX-King">Yamaha RX-King 135 (Cobra / Master / New)</option>
-                                <option value="F1ZR">Yamaha F1ZR 110 (Caltex / Marlboro / Full Clutch)</option>
-                            </optgroup>
-
-                            <optgroup label="Yamaha - Daily Matic">
-                                <option value="Mio Sporty/Smile">Yamaha Mio Sporty / Smile Karbu (5TL / 28D)</option>
-                                <option value="Mio J/GT/Soul GT">Yamaha Mio J / Soul GT 115 / Fino FI</option>
-                                <option value="Mio M3/Z 125">Yamaha Mio M3 / Mio Z 125 Blue Core</option>
-                                <option value="Fazzio">Yamaha Fazzio Hybrid-Connected</option>
-                                <option value="Grand Filano">Yamaha Grand Filano Hybrid</option>
-                            </optgroup>
-
-                            <optgroup label="Kawasaki - Ninja 4-Stroke & SuperSport">
-                                <option value="Ninja ZX-25R Standard">Kawasaki Ninja ZX-25R Standard (Inline-4)</option>
+                            <optgroup label="Kawasaki - SuperSport">
+                                <option value="Ninja ZX-25R Standard">Kawasaki Ninja ZX-25R Standard</option>
                                 <option value="Ninja ZX-25R ABS SE">Kawasaki Ninja ZX-25R ABS SE</option>
-                                <option value="Ninja ZX-25RR">Kawasaki Ninja ZX-25RR (TFT & Adjustable Suspension)</option>
-                                <option value="Ninja ZX-4RR">Kawasaki Ninja ZX-4RR (400cc Inline-4)</option>
-                                <option value="Ninja 250 FI Old">Kawasaki Ninja 250 FI (2013-2017 Dual Cylinder)</option>
-                                <option value="Ninja 250 FI New">Kawasaki All New Ninja 250 FI (2018+)</option>
-                                <option value="Ninja 250 Karbu">Kawasaki Ninja 250R Karbu (EX250J 2008-2012)</option>
-                                <option value="Ninja 250 SL">Kawasaki Ninja 250 SL / RR Mono (Single Cylinder)</option>
-                            </optgroup>
-
-                            <optgroup label="Kawasaki - 2-Stroke & Trail">
-                                <option value="Ninja 150 RR Old">Kawasaki Ninja 150 RR Old (ZX-150 / KRR CBU)</option>
-                                <option value="Ninja 150 RR New">Kawasaki Ninja 150 RR New Facelift</option>
-                                <option value="Ninja 150 R/SS">Kawasaki Ninja 150 R / SS (Super KIPS)</option>
-                                <option value="KLX 150">Kawasaki KLX 150 (S / L / BF / SE)</option>
-                                <option value="KLX 230">Kawasaki KLX 230 / SE</option>
-                                <option value="D-Tracker 150">Kawasaki D-Tracker 150 SE</option>
-                            </optgroup>
-
-                            <optgroup label="Suzuki">
-                                <option value="Satria FU 150 Karbu">Suzuki Satria FU 150 Karbu (CBU / CKD / Barong / FL)</option>
-                                <option value="Satria F150 FI">Suzuki Satria F150 FI (Fuel Injection)</option>
-                                <option value="GSX-R150">Suzuki GSX-R150 Keyless / ABS</option>
-                                <option value="GSX-S150">Suzuki GSX-S150 / Bandit 150</option>
-                            </optgroup>
-
-                            <optgroup label="Vespa / Piaggio">
-                                <option value="Vespa Sprint 150 i-get">Vespa Sprint 150 i-get / S</option>
-                                <option value="Vespa Primavera 150">Vespa Primavera 150 3V / i-get</option>
-                                <option value="Vespa GTS 300">Vespa GTS 300 Super Tech HPE</option>
+                                <option value="Ninja ZX-25RR">Kawasaki Ninja ZX-25RR</option>
                             </optgroup>
                         </select>
                     </div>
@@ -178,23 +108,25 @@
 
             <div class="card">
                 <h3>Public Setup Feed</h3>
-                <div id="feed-list">Loading setups...</div>
+                <div id="feed-list"></div>
             </div>
         </div>
 
         <!-- VIEW 2: DETAIL SETUP PAGE -->
         <div id="detail-page" class="page-view">
             <button class="nav-btn" onclick="navigateTo('feed-page')" style="width: auto; margin-bottom: 15px;">&larr; Back to Feed</button>
-            <div class="card" id="detail-content">
-            </div>
+            <div class="card" id="detail-content"></div>
         </div>
 
         <!-- VIEW 3: USER GARAGE -->
         <div id="garage-page" class="page-view">
             <div class="card">
                 <h3>My Garage</h3>
-                <p style="color: #94a3b8; font-size: 0.9rem; margin-top: 4px;">Manage your vehicles and tuning specs here.</p>
-                <div id="garage-list" style="margin-top: 15px;">Please log in first to access your garage.</div>
+                <p style="color: #94a3b8; font-size: 0.9rem; margin-top: 4px;">Registered vehicles in your personal garage.</p>
+                <div id="garage-list" style="margin-top: 15px;">
+                    <div class="list-item"><strong>Honda CBR250RR SP (2021)</strong> - Daily Street Spec</div>
+                    <div class="list-item"><strong>Yamaha Lexi 125 VVA (2019)</strong> - Bore Up 155cc Touring</div>
+                </div>
             </div>
         </div>
 
@@ -202,15 +134,177 @@
         <div id="login-page" class="page-view">
             <div class="card" style="max-width: 400px; margin: 40px auto;">
                 <h3>Tuner Login</h3>
-                <input type="email" id="login-email" placeholder="Email Address">
-                <input type="password" id="login-password" placeholder="Password">
+                <input type="email" id="login-email" placeholder="Email Address" value="trippindang@tuning.com">
+                <input type="password" id="login-password" placeholder="Password" value="••••••••">
                 <button class="submit-btn" onclick="handleLogin()">Sign In</button>
             </div>
         </div>
     </div>
 
     <script>
-        const API_BASE = window.location.origin + '/api';
+        // CLIENT-SIDE MOCK DATABASE (NO BACKEND REQUIRED)
+        const DATABASE = [
+            {
+                dyno_id: 101,
+                title: "CibrunggRR Road-Race Street Spec",
+                max_hp: 39.8,
+                hp_rpm: 12800,
+                max_torque_nm: 23.5,
+                dyno_brand: "Dynojet 248i",
+                displacement_cc: 249.7,
+                bore_mm: 62.0,
+                stroke_mm: 41.4,
+                ecu_piggyback: "aRacer SpeedTek APEXx + Quickshifter Standalone",
+                exhaust_spec: "Custom Standard Racing Full Stainless 38mm",
+                front_sprocket: 14,
+                rear_sprocket: 42,
+                brand: "Honda",
+                model: "CBR250RR Non-SP",
+                year: 2017,
+                transmission_type: "manual",
+                username: "CibrunggRR"
+            },
+            {
+                dyno_id: 102,
+                title: "k64_alea Red Racing Highway Cruiser",
+                max_hp: 43.2,
+                hp_rpm: 13200,
+                max_torque_nm: 25.4,
+                dyno_brand: "Dynojet 248i",
+                displacement_cc: 249.7,
+                bore_mm: 62.0,
+                stroke_mm: 41.4,
+                ecu_piggyback: "ECUSHOP Full Standalone + Launch Control",
+                exhaust_spec: "Prospeed Black Series Full System",
+                front_sprocket: 14,
+                rear_sprocket: 41,
+                brand: "Honda",
+                model: "CBR250RR SP",
+                year: 2021,
+                transmission_type: "manual",
+                username: "k64_alea"
+            },
+            {
+                dyno_id: 103,
+                title: "k64_nino Tricolor Night Run Tuned",
+                max_hp: 44.5,
+                hp_rpm: 13400,
+                max_torque_nm: 26.1,
+                dyno_brand: "BRT Dyno",
+                displacement_cc: 249.7,
+                bore_mm: 62.0,
+                stroke_mm: 41.4,
+                ecu_piggyback: "aRacer Super M5 + OEM Quickshifter SP QS",
+                exhaust_spec: "WR3 Titanium Carbon Full System",
+                front_sprocket: 15,
+                rear_sprocket: 43,
+                brand: "Honda",
+                model: "CBR250RR SP QS",
+                year: 2022,
+                transmission_type: "manual",
+                username: "k64_nino"
+            },
+            {
+                dyno_id: 10,
+                title: "Vario 125 KZR Bohlam Bore Up 153cc Daily",
+                max_hp: 16.9,
+                hp_rpm: 9300,
+                max_torque_nm: 13.5,
+                dyno_brand: "Dynojet 248i",
+                displacement_cc: 153.0,
+                bore_mm: 58.0,
+                stroke_mm: 57.9,
+                ecu_piggyback: "ECU BRT Juken 5",
+                exhaust_spec: "CMS Z1 Old Inlet 28mm",
+                roller_weight_grams: "10.0",
+                cvt_spring_rpm: 1500,
+                brand: "Honda",
+                model: "Vario 125 KZR",
+                year: 2014,
+                transmission_type: "matic",
+                username: "vario125_kzr"
+            },
+            {
+                dyno_id: 27,
+                title: "Aerox 155 Old B65 Bore Up 63mm Kawahara",
+                max_hp: 21.8,
+                hp_rpm: 10100,
+                max_torque_nm: 17.5,
+                dyno_brand: "Dynojet 248i",
+                displacement_cc: 183.0,
+                bore_mm: 63.0,
+                stroke_mm: 58.7,
+                ecu_piggyback: "BRT Juken 5 Dual Band",
+                exhaust_spec: "Rob1 Standard Racing Aerox",
+                roller_weight_grams: "10.0",
+                cvt_spring_rpm: 1500,
+                brand: "Yamaha",
+                model: "Aerox 155 Old",
+                year: 2018,
+                transmission_type: "matic",
+                username: "aerox_b65_master"
+            },
+            {
+                dyno_id: 34,
+                title: "XMAX Connected Tech MAX Bore Up 300cc",
+                max_hp: 31.5,
+                hp_rpm: 8200,
+                max_torque_nm: 29.8,
+                dyno_brand: "Dynojet 248i",
+                displacement_cc: 292.0,
+                bore_mm: 75.0,
+                stroke_mm: 66.0,
+                ecu_piggyback: "IQUTECHE Piggyback Controller + aRacer",
+                exhaust_spec: "Arrow Urban Full System",
+                roller_weight_grams: "16.0",
+                cvt_spring_rpm: 1500,
+                brand: "Yamaha",
+                model: "XMAX Connected",
+                year: 2023,
+                transmission_type: "matic",
+                username: "trippindang"
+            },
+            {
+                dyno_id: 36,
+                title: "Lexi 125 VVA Bore Up 155cc NMAX Cylinder",
+                max_hp: 17.9,
+                hp_rpm: 9600,
+                max_torque_nm: 14.8,
+                dyno_brand: "MMS Dyno",
+                displacement_cc: 155.1,
+                bore_mm: 58.0,
+                stroke_mm: 58.7,
+                ecu_piggyback: "IQUTECHE Piggyback Fuel Controller",
+                exhaust_spec: "Standard Racing Inlet 28mm Outlet 38mm",
+                roller_weight_grams: "9.5",
+                cvt_spring_rpm: 1500,
+                brand: "Yamaha",
+                model: "Lexi 125",
+                year: 2019,
+                transmission_type: "matic",
+                username: "trippindang"
+            },
+            {
+                dyno_id: 55,
+                title: "ZX-25R Standard Inline-4 Screamer 17000 RPM",
+                max_hp: 47.8,
+                hp_rpm: 15500,
+                max_torque_nm: 22.5,
+                dyno_brand: "Dynojet 248i",
+                displacement_cc: 249.8,
+                bore_mm: 50.0,
+                stroke_mm: 31.8,
+                ecu_piggyback: "aRacer Super M5 ZX25R",
+                exhaust_spec: "Prospeed Titanium Full System",
+                front_sprocket: 14,
+                rear_sprocket: 48,
+                brand: "Kawasaki",
+                model: "Ninja ZX-25R Standard",
+                year: 2021,
+                transmission_type: "manual",
+                username: "zx25r_screamer"
+            }
+        ];
 
         function navigateTo(pageId) {
             document.querySelectorAll('.page-view').forEach(el => el.classList.remove('active'));
@@ -219,56 +313,53 @@
             document.getElementById(pageId).classList.add('active');
 
             if (pageId === 'feed-page') document.getElementById('btn-feed').classList.add('active');
-            if (pageId === 'garage-page') {
-                document.getElementById('btn-garage').classList.add('active');
-                loadGarage();
-            }
+            if (pageId === 'garage-page') document.getElementById('btn-garage').classList.add('active');
             if (pageId === 'login-page') document.getElementById('btn-login').classList.add('active');
         }
 
-        async function loadPublicFeed() {
+        function renderFeed() {
             const type = document.getElementById('filter-type').value;
-            const rawSearch = document.getElementById('filter-brand').value;
-            
+            const search = document.getElementById('filter-brand').value.toLowerCase();
             const container = document.getElementById('feed-list');
-            container.innerHTML = '<p style="color: #94a3b8;">Loading setups...</p>';
 
-            let url = `${API_BASE}/dyno/public?`;
-            if (type) url += `type=${type}&`;
-            if (rawSearch) url += `search=${encodeURIComponent(rawSearch)}&`;
+            let filtered = DATABASE;
 
-            try {
-                const res = await fetch(url);
-                if (!res.ok) throw new Error('Failed to fetch');
-
-                const json = await res.json();
-                container.innerHTML = '';
-
-                if (!json.data || json.data.length === 0) {
-                    container.innerHTML = '<p style="color: #94a3b8;">No setup records found for this specific filter.</p>';
-                    return;
-                }
-
-                json.data.forEach(item => {
-                    const el = document.createElement('div');
-                    el.className = 'list-item';
-                    el.onclick = () => openSetupDetail(item);
-                    el.innerHTML = `
-                        <div style="display: flex; justify-content: space-between; align-items: center;">
-                            <strong>${item.brand} ${item.model} (${item.year}) - ${item.title}</strong>
-                            <span class="tag tag-cc">${item.displacement_cc || '-'} cc</span>
-                        </div>
-                        <div style="margin-top: 8px; font-size: 0.85rem; color: #94a3b8;">
-                            <span class="tag">Bore ${item.bore_mm}x${item.stroke_mm}mm</span>
-                            <span class="tag">Tuner: @${item.username}</span>
-                            ${item.max_hp ? `<span class="tag" style="background:#15803d; color:#fff;">${item.max_hp} HP</span>` : ''}
-                        </div>
-                    `;
-                    container.appendChild(el);
-                });
-            } catch (err) {
-                container.innerHTML = '<p style="color: #ef4444;">Failed to fetch setup data from server.</p>';
+            if (type) {
+                filtered = filtered.filter(item => item.transmission_type === type);
             }
+
+            if (search) {
+                filtered = filtered.filter(item => 
+                    item.model.toLowerCase().includes(search) ||
+                    item.brand.toLowerCase().includes(search) ||
+                    search.includes(item.model.toLowerCase())
+                );
+            }
+
+            container.innerHTML = '';
+
+            if (filtered.length === 0) {
+                container.innerHTML = '<p style="color: #94a3b8; margin-top: 10px;">No setup records found for this specific filter.</p>';
+                return;
+            }
+
+            filtered.forEach(item => {
+                const el = document.createElement('div');
+                el.className = 'list-item';
+                el.onclick = () => openSetupDetail(item);
+                el.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <strong>${item.brand} ${item.model} (${item.year}) - ${item.title}</strong>
+                        <span class="tag tag-cc">${item.displacement_cc || '-'} cc</span>
+                    </div>
+                    <div style="margin-top: 8px; font-size: 0.85rem; color: #94a3b8;">
+                        <span class="tag">Bore ${item.bore_mm}x${item.stroke_mm}mm</span>
+                        <span class="tag">Tuner: @${item.username}</span>
+                        ${item.max_hp ? `<span class="tag" style="background:#15803d; color:#fff;">${item.max_hp} HP</span>` : ''}
+                    </div>
+                `;
+                container.appendChild(el);
+            });
         }
 
         function openSetupDetail(item) {
@@ -304,56 +395,13 @@
             navigateTo('detail-page');
         }
 
-        async function handleLogin() {
-            const email = document.getElementById('login-email').value;
-            const password = document.getElementById('login-password').value;
-
-            const res = await fetch(`${API_BASE}/auth/login`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email, password })
-            });
-
-            const json = await res.json();
-            if (res.ok) {
-                localStorage.setItem('token', json.token);
-                alert('Login Successful!');
-                navigateTo('garage-page');
-            } else {
-                alert(json.message || 'Login failed');
-            }
+        function handleLogin() {
+            alert('Signed in as @trippindang');
+            navigateTo('garage-page');
         }
 
-        async function loadGarage() {
-            const token = localStorage.getItem('token');
-            const container = document.getElementById('garage-list');
-
-            if (!token) {
-                container.innerHTML = '<p style="color: #ef4444;">You are not logged in. Please sign in first.</p>';
-                return;
-            }
-
-            const res = await fetch(`${API_BASE}/vehicles`, {
-                headers: { 'Authorization': `Bearer ${token}` }
-            });
-
-            if (res.ok) {
-                const json = await res.json();
-                if (json.data.length === 0) {
-                    container.innerHTML = '<p>No vehicles found in your garage.</p>';
-                    return;
-                }
-                container.innerHTML = json.data.map(v => `
-                    <div class="list-item">
-                        <strong>${v.brand} ${v.model} (${v.year})</strong>
-                    </div>
-                `).join('');
-            } else {
-                container.innerHTML = '<p style="color: #ef4444;">Session expired. Please log in again.</p>';
-            }
-        }
-
-        loadPublicFeed();
+        // Initial render
+        renderFeed();
     </script>
 </body>
 </html>
