@@ -66,9 +66,9 @@
                                 <option value="CBR250RR SP">Honda CBR250RR SP (2020+ Dual Cylinder)</option>
                                 <option value="CBR250RR SP QS">Honda CBR250RR SP Quick Shifter</option>
                                 <option value="CBR150R CBU">Honda CBR150R CBU (Thailand K45/FI Old)</option>
-                                <option value="CBR150R Lokal K45A">Honda CBR150R Lokal K45A</option>
+                                <option value="CBR150R K45A">Honda CBR150R Lokal K45A</option>
                                 <option value="CBR150R LED">Honda CBR150R LED (K45G / K45N / K45R Facelift)</option>
-                                <option value="CB150R StreetFire">Honda CB150R StreetFire</option>
+                                <option value="CB150R">Honda CB150R StreetFire</option>
                                 <option value="Sonic 150R">Honda Sonic 150R</option>
                                 <option value="CRF 150L">Honda CRF 150L</option>
                                 <option value="CRF 250 Rally">Honda CRF 250 Rally</option>
@@ -143,6 +143,7 @@
 
     <script>
         const DATABASE = [
+            // TIKTOKER CBR250RR SETUPS
             {
                 dyno_id: 101,
                 title: "CibrunggRR Road-Race Street Spec",
@@ -203,8 +204,192 @@
                 transmission_type: "manual",
                 username: "k64_nino"
             },
+
+            // HONDA SPORT
             {
-                dyno_id: 10,
+                dyno_id: 104,
+                title: "CBR150R CBU Thailand High Cam",
+                max_hp: 21.2,
+                hp_rpm: 11000,
+                max_torque_nm: 14.8,
+                dyno_brand: "MMS Dyno",
+                displacement_cc: 149.4,
+                bore_mm: 63.5,
+                stroke_mm: 47.2,
+                ecu_piggyback: "BRT Juken 5 Dual Band",
+                exhaust_spec: "DBS Carbon Thailand Original",
+                front_sprocket: 15,
+                rear_sprocket: 44,
+                brand: "Honda",
+                model: "CBR150R CBU",
+                year: 2012,
+                transmission_type: "manual",
+                username: "cbr_cbu_tuner"
+            },
+            {
+                dyno_id: 105,
+                title: "CBR150R K45A Street Racing 170cc",
+                max_hp: 23.5,
+                hp_rpm: 10800,
+                max_torque_nm: 16.2,
+                dyno_brand: "Dynojet 248i",
+                displacement_cc: 170.0,
+                bore_mm: 67.0,
+                stroke_mm: 47.2,
+                ecu_piggyback: "ECUSHOP Octane Max",
+                exhaust_spec: "CLD C2 Full System",
+                front_sprocket: 15,
+                rear_sprocket: 45,
+                brand: "Honda",
+                model: "CBR150R K45A",
+                year: 2015,
+                transmission_type: "manual",
+                username: "k45a_rider"
+            },
+            {
+                dyno_id: 106,
+                title: "CBR150R LED Porting Polish Sunmori",
+                max_hp: 19.8,
+                hp_rpm: 10500,
+                max_torque_nm: 14.1,
+                dyno_brand: "BRT Dyno",
+                displacement_cc: 149.1,
+                bore_mm: 57.3,
+                stroke_mm: 57.8,
+                ecu_piggyback: "Piggyback Iquteche",
+                exhaust_spec: "WR150 Standard Racing",
+                front_sprocket: 15,
+                rear_sprocket: 45,
+                brand: "Honda",
+                model: "CBR150R LED",
+                year: 2020,
+                transmission_type: "manual",
+                username: "k45r_led"
+            },
+            {
+                dyno_id: 107,
+                title: "CB150R StreetFire Daily Cornering",
+                max_hp: 20.1,
+                hp_rpm: 10200,
+                max_torque_nm: 14.5,
+                dyno_brand: "MMS Dyno",
+                displacement_cc: 149.1,
+                bore_mm: 57.3,
+                stroke_mm: 57.8,
+                ecu_piggyback: "BRT Juken 5+",
+                exhaust_spec: "R9 Valencia Stainless",
+                front_sprocket: 15,
+                rear_sprocket: 46,
+                brand: "Honda",
+                model: "CB150R",
+                year: 2018,
+                transmission_type: "manual",
+                username: "cb150r_street"
+            },
+            {
+                dyno_id: 108,
+                title: "Sonic 150R Roadrace Open Spec",
+                max_hp: 24.5,
+                hp_rpm: 11800,
+                max_torque_nm: 16.8,
+                dyno_brand: "Dynojet 248i",
+                displacement_cc: 153.0,
+                bore_mm: 58.0,
+                stroke_mm: 57.8,
+                ecu_piggyback: "aRacer Mini 5",
+                exhaust_spec: "Pekajaman Drag 32mm",
+                front_sprocket: 14,
+                rear_sprocket: 42,
+                brand: "Honda",
+                model: "Sonic 150R",
+                year: 2017,
+                transmission_type: "manual",
+                username: "sonic_speed"
+            },
+            {
+                dyno_id: 109,
+                title: "CRF 150L Supermoto Bore Up 165cc",
+                max_hp: 18.5,
+                hp_rpm: 9500,
+                max_torque_nm: 15.2,
+                dyno_brand: "BRT Dyno",
+                displacement_cc: 165.0,
+                bore_mm: 60.0,
+                stroke_mm: 57.8,
+                ecu_piggyback: "BRT Juken 5 Turbo",
+                exhaust_spec: "Norifumi Rocket 4",
+                front_sprocket: 14,
+                rear_sprocket: 48,
+                brand: "Honda",
+                model: "CRF 150L",
+                year: 2021,
+                transmission_type: "manual",
+                username: "crf_supermoto"
+            },
+            {
+                dyno_id: 110,
+                title: "CRF 250 Rally Touring Setup",
+                max_hp: 28.5,
+                hp_rpm: 8800,
+                max_torque_nm: 24.1,
+                dyno_brand: "Dynojet 248i",
+                displacement_cc: 249.6,
+                bore_mm: 76.0,
+                stroke_mm: 55.0,
+                ecu_piggyback: "aRacer SpeedTek APEXx",
+                exhaust_spec: "FMF Powercore 4",
+                front_sprocket: 14,
+                rear_sprocket: 40,
+                brand: "Honda",
+                model: "CRF 250 Rally",
+                year: 2020,
+                transmission_type: "manual",
+                username: "crf250_rally"
+            },
+
+            // HONDA VARIO SERIES
+            {
+                dyno_id: 201,
+                title: "Vario 110 Karbu Agnes Sleeper 130cc",
+                max_hp: 14.2,
+                hp_rpm: 9200,
+                max_torque_nm: 11.5,
+                dyno_brand: "MMS Dyno",
+                displacement_cc: 130.0,
+                bore_mm: 54.5,
+                stroke_mm: 55.0,
+                ecu_piggyback: "CDI BRT Dual Band",
+                exhaust_spec: "Standard Bobok KVY",
+                roller_weight_grams: "8.0",
+                cvt_spring_rpm: 1500,
+                brand: "Honda",
+                model: "Vario 110 Karbu",
+                year: 2009,
+                transmission_type: "matic",
+                username: "vario_kvy"
+            },
+            {
+                dyno_id: 202,
+                title: "Vario 110 Techno KZR Porting Injeksi",
+                max_hp: 13.8,
+                hp_rpm: 8900,
+                max_torque_nm: 11.2,
+                dyno_brand: "BRT Dyno",
+                displacement_cc: 124.8,
+                bore_mm: 52.4,
+                stroke_mm: 57.9,
+                ecu_piggyback: "Remap ECU KZR",
+                exhaust_spec: "TSR Standard Racing",
+                roller_weight_grams: "9.0",
+                cvt_spring_rpm: 1200,
+                brand: "Honda",
+                model: "Vario 110 Techno",
+                year: 2013,
+                transmission_type: "matic",
+                username: "vario_techno"
+            },
+            {
+                dyno_id: 203,
                 title: "Vario 125 KZR Bohlam Bore Up 153cc Daily",
                 max_hp: 16.9,
                 hp_rpm: 9300,
@@ -224,7 +409,109 @@
                 username: "vario125_kzr"
             },
             {
-                dyno_id: 27,
+                dyno_id: 204,
+                title: "Vario 125 LED Old Kirian Halus Touring",
+                max_hp: 14.8,
+                hp_rpm: 8800,
+                max_torque_nm: 12.2,
+                dyno_brand: "MMS Dyno",
+                displacement_cc: 124.8,
+                bore_mm: 52.4,
+                stroke_mm: 57.9,
+                ecu_piggyback: "Remap ECU Keihin",
+                exhaust_spec: "Copy CMS inlet 26mm",
+                roller_weight_grams: "11.0",
+                cvt_spring_rpm: 1200,
+                brand: "Honda",
+                model: "Vario 125 LED Old",
+                year: 2016,
+                transmission_type: "matic",
+                username: "led_old_style"
+            },
+            {
+                dyno_id: 205,
+                title: "Vario 150 LED Old 170cc BRT Ceramic Block",
+                max_hp: 20.4,
+                hp_rpm: 9600,
+                max_torque_nm: 16.5,
+                dyno_brand: "Dynojet 248i",
+                displacement_cc: 170.0,
+                bore_mm: 61.0,
+                stroke_mm: 57.9,
+                ecu_piggyback: "BRT Juken 5 Dual Band",
+                exhaust_spec: "Best3 Standard Racing 32mm",
+                roller_weight_grams: "11.5",
+                cvt_spring_rpm: 1500,
+                brand: "Honda",
+                model: "Vario 150 LED Old",
+                year: 2017,
+                transmission_type: "matic",
+                username: "k59_monster"
+            },
+            {
+                dyno_id: 206,
+                title: "Vario 125 LED New Kirian Kampas Ganda Carbon",
+                max_hp: 13.9,
+                hp_rpm: 8600,
+                max_torque_nm: 11.8,
+                dyno_brand: "BRT Dyno",
+                displacement_cc: 124.8,
+                bore_mm: 52.4,
+                stroke_mm: 57.9,
+                ecu_piggyback: "Standard ECU Remap",
+                exhaust_spec: "Standard Bobok Kondoman 28mm",
+                roller_weight_grams: "10.5",
+                cvt_spring_rpm: 1200,
+                brand: "Honda",
+                model: "Vario 125 LED New",
+                year: 2019,
+                transmission_type: "matic",
+                username: "vario_k60r"
+            },
+            {
+                dyno_id: 207,
+                title: "Vario 150 LED New Sunmori Proper Look",
+                max_hp: 17.5,
+                hp_rpm: 9100,
+                max_torque_nm: 14.2,
+                dyno_brand: "MMS Dyno",
+                displacement_cc: 153.0,
+                bore_mm: 58.0,
+                stroke_mm: 57.9,
+                ecu_piggyback: "aRacer Mini X",
+                exhaust_spec: "Shirojaya Standard Racing",
+                roller_weight_grams: "12.0",
+                cvt_spring_rpm: 1500,
+                brand: "Honda",
+                model: "Vario 150 LED New",
+                year: 2020,
+                transmission_type: "matic",
+                username: "proper_vario"
+            },
+            {
+                dyno_id: 208,
+                title: "Vario 160 eSP+ Bore Up 180cc KTC",
+                max_hp: 22.1,
+                hp_rpm: 9400,
+                max_torque_nm: 17.8,
+                dyno_brand: "Dynojet 248i",
+                displacement_cc: 178.0,
+                bore_mm: 63.0,
+                stroke_mm: 57.9,
+                ecu_piggyback: "BRT Juken 5+",
+                exhaust_spec: "Rob1 Standard Racing Vario 160",
+                roller_weight_grams: "12.5",
+                cvt_spring_rpm: 1500,
+                brand: "Honda",
+                model: "Vario 160",
+                year: 2023,
+                transmission_type: "matic",
+                username: "vario160_speed"
+            },
+
+            // YAMAHA AEROX & MAXI
+            {
+                dyno_id: 301,
                 title: "Aerox 155 Old B65 Bore Up 63mm Kawahara",
                 max_hp: 21.8,
                 hp_rpm: 10100,
@@ -244,8 +531,108 @@
                 username: "aerox_b65_master"
             },
             {
-                dyno_id: 34,
-                title: "XMAX Connected Tech MAX Bore Up 300cc",
+                dyno_id: 302,
+                title: "All New Aerox 155 Connected B8R Kirian VVA",
+                max_hp: 18.2,
+                hp_rpm: 9600,
+                max_torque_nm: 15.1,
+                dyno_brand: "BRT Dyno",
+                displacement_cc: 155.1,
+                bore_mm: 58.0,
+                stroke_mm: 58.7,
+                ecu_piggyback: "aRacer Mini X Connected",
+                exhaust_spec: "Best3 Standard Racing Inlet 32mm",
+                roller_weight_grams: "11.0",
+                cvt_spring_rpm: 1500,
+                brand: "Yamaha",
+                model: "Aerox 155 Connected",
+                year: 2022,
+                transmission_type: "matic",
+                username: "aerox_b8r"
+            },
+            {
+                dyno_id: 303,
+                title: "Aerox Turbo Y-Connect Electronic CVT Tuned",
+                max_hp: 20.1,
+                hp_rpm: 9800,
+                max_torque_nm: 16.8,
+                dyno_brand: "Dynojet 248i",
+                displacement_cc: 155.1,
+                bore_mm: 58.0,
+                stroke_mm: 58.7,
+                ecu_piggyback: "aRacer APEXx Y-CVT Mode",
+                exhaust_spec: "TSR Custom Turbo Look Stainless",
+                roller_weight_grams: "10.5",
+                cvt_spring_rpm: 1500,
+                brand: "Yamaha",
+                model: "Aerox Turbo",
+                year: 2024,
+                transmission_type: "matic",
+                username: "aerox_turbo_tech"
+            },
+            {
+                dyno_id: 304,
+                title: "NMAX 155 Old 2DP Daily Kirian 180cc",
+                max_hp: 19.5,
+                hp_rpm: 9400,
+                max_torque_nm: 16.1,
+                dyno_brand: "BRT Dyno",
+                displacement_cc: 177.0,
+                bore_mm: 62.0,
+                stroke_mm: 58.7,
+                ecu_piggyback: "BRT Juken 5",
+                exhaust_spec: "CMS Standard Racing NMAX",
+                roller_weight_grams: "10.0",
+                cvt_spring_rpm: 1500,
+                brand: "Yamaha",
+                model: "NMAX 155 Old",
+                year: 2017,
+                transmission_type: "matic",
+                username: "nmax_2dp"
+            },
+            {
+                dyno_id: 305,
+                title: "All New NMAX 155 Connected B6H Daily Comfort",
+                max_hp: 17.8,
+                hp_rpm: 9200,
+                max_torque_nm: 14.9,
+                dyno_brand: "MMS Dyno",
+                displacement_cc: 155.1,
+                bore_mm: 58.0,
+                stroke_mm: 58.7,
+                ecu_piggyback: "Remap ECU Standar B6H",
+                exhaust_spec: "Rob1 Cup VVA Stainless",
+                roller_weight_grams: "11.0",
+                cvt_spring_rpm: 1200,
+                brand: "Yamaha",
+                model: "NMAX 155 Connected",
+                year: 2021,
+                transmission_type: "matic",
+                username: "b6h_touring"
+            },
+            {
+                dyno_id: 306,
+                title: "NMAX Turbo Tech MAX Electronic CVT Tuned",
+                max_hp: 19.2,
+                hp_rpm: 9500,
+                max_torque_nm: 15.8,
+                dyno_brand: "Dynojet 248i",
+                displacement_cc: 155.1,
+                bore_mm: 58.0,
+                stroke_mm: 58.7,
+                ecu_piggyback: "aRacer Mini X NMAX Turbo",
+                exhaust_spec: "TSR Standard Racing Full Stainless",
+                roller_weight_grams: "10.0",
+                cvt_spring_rpm: 1500,
+                brand: "Yamaha",
+                model: "NMAX Turbo",
+                year: 2024,
+                transmission_type: "matic",
+                username: "nmax_turbo_rider"
+            },
+            {
+                dyno_id: 307,
+                title: "XMAX Connected Tech MAX Bore Up 300cc Touring",
                 max_hp: 31.5,
                 hp_rpm: 8200,
                 max_torque_nm: 29.8,
@@ -264,8 +651,8 @@
                 username: "trippindang"
             },
             {
-                dyno_id: 36,
-                title: "Lexi 125 VVA Bore Up 155cc NMAX Cylinder",
+                dyno_id: 308,
+                title: "Lexi 125 VVA Bore Up 155cc NMAX Cylinder Block",
                 max_hp: 17.9,
                 hp_rpm: 9600,
                 max_torque_nm: 14.8,
@@ -283,8 +670,10 @@
                 transmission_type: "matic",
                 username: "trippindang"
             },
+
+            // KAWASAKI SUPERSPORT
             {
-                dyno_id: 55,
+                dyno_id: 401,
                 title: "ZX-25R Standard Inline-4 Screamer 17000 RPM",
                 max_hp: 47.8,
                 hp_rpm: 15500,
@@ -302,6 +691,46 @@
                 year: 2021,
                 transmission_type: "manual",
                 username: "zx25r_screamer"
+            },
+            {
+                dyno_id: 402,
+                title: "ZX-25R ABS SE Quickshifter Street Tuned",
+                max_hp: 49.2,
+                hp_rpm: 15700,
+                max_torque_nm: 23.1,
+                dyno_brand: "Dynojet 248i",
+                displacement_cc: 249.8,
+                bore_mm: 50.0,
+                stroke_mm: 31.8,
+                ecu_piggyback: "ECUSHOP Full Standalone ZX25R",
+                exhaust_spec: "Austin Racing Full Titanium",
+                front_sprocket: 14,
+                rear_sprocket: 48,
+                brand: "Kawasaki",
+                model: "Ninja ZX-25R ABS SE",
+                year: 2022,
+                transmission_type: "manual",
+                username: "zx25r_se_rider"
+            },
+            {
+                dyno_id: 403,
+                title: "ZX-25RR TFT Showa BFRC Circuit Weapon",
+                max_hp: 51.5,
+                hp_rpm: 16000,
+                max_torque_nm: 23.8,
+                dyno_brand: "Dynojet 248i",
+                displacement_cc: 249.8,
+                bore_mm: 50.0,
+                stroke_mm: 31.8,
+                ecu_piggyback: "aRacer APEXx + Quickshifter Auto-Blipper",
+                exhaust_spec: "Akrapovic Full System Carbon ZX-25RR",
+                front_sprocket: 14,
+                rear_sprocket: 49,
+                brand: "Kawasaki",
+                model: "Ninja ZX-25RR",
+                year: 2023,
+                transmission_type: "manual",
+                username: "zx25rr_circuit"
             }
         ];
 
@@ -318,27 +747,29 @@
 
         function renderFeed() {
             const type = document.getElementById('filter-type').value;
-            const search = document.getElementById('filter-brand').value.toLowerCase();
+            const selectedVal = document.getElementById('filter-brand').value;
             const container = document.getElementById('feed-list');
 
             let filtered = DATABASE;
 
+            // Filter Transmisi jika user memilih Manual / Automatic
             if (type) {
                 filtered = filtered.filter(item => item.transmission_type === type);
             }
 
-            if (search) {
-                filtered = filtered.filter(item => 
-                    item.model.toLowerCase().includes(search) ||
-                    item.brand.toLowerCase().includes(search) ||
-                    search.includes(item.model.toLowerCase())
-                );
+            // Filter Model Motor (Flexible Substring Matching)
+            if (selectedVal) {
+                const searchKey = selectedVal.toLowerCase().replace(/[^a-z0-9]/g, '');
+                filtered = filtered.filter(item => {
+                    const itemModel = item.model.toLowerCase().replace(/[^a-z0-9]/g, '');
+                    return itemModel.includes(searchKey) || searchKey.includes(itemModel);
+                });
             }
 
             container.innerHTML = '';
 
             if (filtered.length === 0) {
-                container.innerHTML = '<p style="color: #94a3b8; margin-top: 10px;">No setup records found for this specific filter.</p>';
+                container.innerHTML = '<p style="color: #94a3b8; margin-top: 10px;">No setup records found for this specific filter. Try changing the Transmission Type to match the vehicle.</p>';
                 return;
             }
 
