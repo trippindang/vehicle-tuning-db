@@ -3,8 +3,6 @@ const cors = require('cors');
 const path = require('path');
 require('dotenv').config();
 
-const db = require('./config/db');
-
 const authRoutes = require('./routes/authRoutes');
 const userRoutes = require('./routes/userRoutes');
 const vehicleRoutes = require('./routes/vehicleRoutes');
@@ -17,17 +15,17 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// 1. Serve file statis dari folder public
+// Serve static SPA files
 app.use(express.static(path.join(__dirname, 'public')));
 
-// 2. API Routes
+// API Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/user', userRoutes);
 app.use('/api/vehicles', vehicleRoutes);
 app.use('/api/setups', setupRoutes);
 app.use('/api/dyno', dynoRoutes);
 
-// 3. SPA Fallback (Kembalikan index.html untuk semua route non-API)
+// SPA Fallback
 app.get('*', (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
@@ -35,11 +33,8 @@ app.get('*', (req, res) => {
 app.use(errorHandler);
 
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, async () => {
-    try {
-        await db.query('SELECT 1');
-        console.log(`Server running on port ${PORT} & MySQL Connected!`);
-    } catch (error) {
-        console.error('Database connection failed:', error.message);
-    }
+app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT} (Standalone Mock Mode)`);
 });
+
+module.exports = app;
