@@ -67,7 +67,7 @@
                                 <option value="CBR250RR SP QS">Honda CBR250RR SP Quick Shifter</option>
                                 <option value="CBR150R CBU">Honda CBR150R CBU (Thailand K45/FI Old)</option>
                                 <option value="CBR150R Lokal K45A">Honda CBR150R Lokal K45A</option>
-                                <option value="CBR150R K45G/K45N/K45R">Honda CBR150R LED (K45G / K45N / K45R Facelift)</option>
+                                <option value="CBR150R LED">Honda CBR150R LED (K45G / K45N / K45R Facelift)</option>
                                 <option value="CB150R StreetFire">Honda CB150R StreetFire (Old / LED / Streetster)</option>
                                 <option value="Sonic 150R">Honda Sonic 150R</option>
                                 <option value="CRF 150L">Honda CRF 150L</option>
@@ -76,7 +76,7 @@
 
                             <optgroup label="Honda - Vario Series">
                                 <option value="Vario 110 Karbu">Honda Vario 110 Karbu (Agnes / Click CBU)</option>
-                                <option value="Vario 110 Techno KZR">Honda Vario 110 Techno / FI (KZR / PGM-FI)</option>
+                                <option value="Vario 110 Techno">Honda Vario 110 Techno / FI (KZR / PGM-FI)</option>
                                 <option value="Vario 125 KZR">Honda Vario 125 Bohlam / Old (KZR 2012-2014)</option>
                                 <option value="Vario 125 LED Old">Honda Vario 125 LED Old (K60 2015-2017)</option>
                                 <option value="Vario 150 LED Old">Honda Vario 150 LED Old (K59 2015-2017)</option>
@@ -148,7 +148,6 @@
                                 <option value="Ninja 250 FI New">Kawasaki All New Ninja 250 FI (2018+)</option>
                                 <option value="Ninja 250 Karbu">Kawasaki Ninja 250R Karbu (EX250J 2008-2012)</option>
                                 <option value="Ninja 250 SL">Kawasaki Ninja 250 SL / RR Mono (Single Cylinder)</option>
-                                <option value="Z250">Kawasaki Z250 / Z250SL</option>
                             </optgroup>
 
                             <optgroup label="Kawasaki - 2-Stroke & Trail">
@@ -165,16 +164,12 @@
                                 <option value="Satria F150 FI">Suzuki Satria F150 FI (Fuel Injection)</option>
                                 <option value="GSX-R150">Suzuki GSX-R150 Keyless / ABS</option>
                                 <option value="GSX-S150">Suzuki GSX-S150 / Bandit 150</option>
-                                <option value="Smash / Shogun">Suzuki Smash / Shogun 110 / Shogun SP 125</option>
                             </optgroup>
 
                             <optgroup label="Vespa / Piaggio">
-                                <option value="Vespa Sprint 150 3V">Vespa Sprint 150 3V ie</option>
                                 <option value="Vespa Sprint 150 i-get">Vespa Sprint 150 i-get / S</option>
                                 <option value="Vespa Primavera 150">Vespa Primavera 150 3V / i-get</option>
-                                <option value="Vespa GTS 150">Vespa GTS Super 150 3V / i-get</option>
                                 <option value="Vespa GTS 300">Vespa GTS 300 Super Tech HPE</option>
-                                <option value="Vespa LX / S 125">Vespa LX 125 / S 125 i-get</option>
                             </optgroup>
                         </select>
                     </div>
@@ -235,30 +230,22 @@
             const type = document.getElementById('filter-type').value;
             const rawSearch = document.getElementById('filter-brand').value;
             
-            // Bersihkan teks kurung dan nama brand agar match query SQL DB
-            let cleanSearch = rawSearch;
-            if (rawSearch.includes('(')) {
-                cleanSearch = rawSearch.split('(')[0].replace(/Honda|Yamaha|Kawasaki|Suzuki|Vespa/gi, '').trim();
-            } else if (rawSearch) {
-                cleanSearch = rawSearch.split(' ')[0].trim();
-            }
-
             const container = document.getElementById('feed-list');
             container.innerHTML = '<p style="color: #94a3b8;">Loading setups...</p>';
 
             let url = `${API_BASE}/dyno/public?`;
             if (type) url += `type=${type}&`;
-            if (cleanSearch) url += `search=${encodeURIComponent(cleanSearch)}&`;
+            if (rawSearch) url += `search=${encodeURIComponent(rawSearch)}&`;
 
             try {
                 const res = await fetch(url);
-                if (!res.ok) throw new Error('Database Connection Error');
+                if (!res.ok) throw new Error('Failed to fetch');
 
                 const json = await res.json();
                 container.innerHTML = '';
 
                 if (!json.data || json.data.length === 0) {
-                    container.innerHTML = '<p style="color: #94a3b8;">No setup records found in database for this specific filter.</p>';
+                    container.innerHTML = '<p style="color: #94a3b8;">No setup records found for this specific filter.</p>';
                     return;
                 }
 
@@ -280,7 +267,7 @@
                     container.appendChild(el);
                 });
             } catch (err) {
-                container.innerHTML = '<p style="color: #ef4444;">Database Connection Error: Failed to fetch data from MySQL server.</p>';
+                container.innerHTML = '<p style="color: #ef4444;">Failed to fetch setup data from server.</p>';
             }
         }
 
